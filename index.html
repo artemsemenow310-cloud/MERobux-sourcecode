@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MERobux — Скачать Кликер Робуксов на Android</title>
+    <title>MERobux (alpha 2.12) — Скачать Кликер Робуксов на Android</title>
     <style>
         :root {
             --bg-dark: #0b0f19;
-            --card-bg: rgba(22, 31, 51, 0.85);
+            --card-bg: rgba(22, 31, 51, 0.88);
             --primary: #00e676;
             --primary-glow: rgba(0, 230, 118, 0.4);
             --accent: #00b0ff;
@@ -34,19 +34,19 @@
             overflow-x: hidden;
         }
 
-        /* --- ВЕРХНЯЯ ШАПКА САЙТА (HEADER) --- */
+        /* --- ВЕРХНЯЯ ШАПКА САЙТА --- */
         header {
             position: sticky;
             top: 0;
             z-index: 100;
             backdrop-filter: blur(16px);
-            background: rgba(11, 15, 25, 0.8);
+            background: rgba(11, 15, 25, 0.85);
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             padding: 14px 24px;
         }
 
         .nav-container {
-            max-width: 1100px;
+            max-width: 1120px;
             margin: 0 auto;
             display: flex;
             align-items: center;
@@ -75,10 +75,19 @@
         .brand-title {
             font-size: 24px;
             font-weight: 900;
-            letter-spacing: 0.5px;
             background: linear-gradient(90deg, #ffffff, var(--primary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+
+        .version-pill {
+            background: rgba(0, 176, 255, 0.2);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            font-size: 12px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 50px;
         }
 
         .nav-buttons {
@@ -126,18 +135,13 @@
 
         /* --- ГЛАВНЫЙ ЭКРАН (HERO) --- */
         .hero {
-            max-width: 1100px;
+            max-width: 1120px;
             margin: 50px auto 40px;
             padding: 0 24px;
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-        }
-
-        .hero-icon-wrapper {
-            position: relative;
-            margin-bottom: 24px;
         }
 
         .hero-icon {
@@ -147,6 +151,7 @@
             object-fit: cover;
             border: 4px solid var(--primary);
             box-shadow: 0 0 40px var(--primary-glow);
+            margin-bottom: 24px;
             animation: floatIcon 3.5s ease-in-out infinite;
         }
 
@@ -179,6 +184,12 @@
             border-color: rgba(0, 176, 255, 0.3);
         }
 
+        .badge.update {
+            background: rgba(255, 215, 0, 0.15);
+            color: var(--warning);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
         .hero h1 {
             font-size: clamp(32px, 6vw, 54px);
             font-weight: 900;
@@ -192,13 +203,12 @@
         }
 
         .hero p {
-            max-width: 680px;
+            max-width: 720px;
             font-size: 18px;
             color: var(--text-muted);
             margin-bottom: 32px;
         }
 
-        /* КНОПКА СКАЧИВАНИЯ APK */
         .download-box {
             display: flex;
             flex-direction: column;
@@ -232,10 +242,53 @@
             font-weight: 600;
         }
 
-        /* --- БЛОК ВАЖНЫХ ПРЕДУПРЕЖДЕНИЙ И БЕЗОПАСНОСТИ --- */
+        /* --- БАННЕР РАЗРАБОТЧИКА MEROBUX С ГАЛОЧКОЙ --- */
+        .dev-banner {
+            max-width: 1120px;
+            margin: 10px auto 40px;
+            padding: 0 24px;
+        }
+
+        .dev-box {
+            background: linear-gradient(135deg, rgba(0, 176, 255, 0.18), rgba(22, 31, 51, 0.95));
+            border: 1px solid rgba(0, 176, 255, 0.4);
+            border-radius: 20px;
+            padding: 20px 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .verified-check {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #00b0ff;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 900;
+            margin-left: 6px;
+        }
+
+        .dev-tag {
+            background: #ffd700;
+            color: #000;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-left: 8px;
+        }
+
+        /* --- БЛОК ПРЕДУПРЕЖДЕНИЙ --- */
         .warnings-section {
-            max-width: 1100px;
-            margin: 30px auto 60px;
+            max-width: 1120px;
+            margin: 0 auto 60px;
             padding: 0 24px;
         }
 
@@ -251,8 +304,6 @@
             padding: 26px;
             border: 1px solid rgba(255, 255, 255, 0.08);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-            position: relative;
-            overflow: hidden;
         }
 
         .warning-card.gold {
@@ -274,9 +325,6 @@
             font-size: 20px;
             font-weight: 800;
             margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
 
         .warning-card p {
@@ -293,27 +341,30 @@
             border-bottom: 1px dashed var(--accent);
         }
 
-        .github-link-inline:hover {
-            color: #fff;
-        }
-
-        /* --- ОСОБЕННОСТИ ИГРЫ --- */
+        /* --- ОСОБЕННОСТИ ОБНОВЛЕНИЯ ALPHA 2.12 --- */
         .section-title {
             text-align: center;
             font-size: 32px;
             font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--primary);
+            font-weight: 700;
             margin-bottom: 36px;
         }
 
         .features-section {
-            max-width: 1100px;
+            max-width: 1120px;
             margin: 0 auto 70px;
             padding: 0 24px;
         }
 
         .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 20px;
         }
 
@@ -347,45 +398,6 @@
             color: var(--text-muted);
         }
 
-        /* --- ИНСТРУКЦИЯ ПО УСТАНОВКЕ --- */
-        .install-section {
-            max-width: 900px;
-            margin: 0 auto 70px;
-            padding: 0 24px;
-        }
-
-        .steps-box {
-            background: var(--card-bg);
-            border-radius: 24px;
-            padding: 32px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .step {
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        .step:last-child {
-            margin-bottom: 0;
-        }
-
-        .step-num {
-            min-width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: #000;
-            font-weight: 900;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
-        }
-
-        /* --- ПОДВАЛ (FOOTER) --- */
         footer {
             border-top: 1px solid rgba(255, 255, 255, 0.08);
             padding: 30px 24px;
@@ -397,16 +409,16 @@
 </head>
 <body>
 
-    <!-- ШАПКА САЙТА С ИКОНКОЙ MERobux-icon.jpeg -->
+    <!-- ШАПКА САЙТА С ИКОНКОЙ MERobux-icon.jpeg И ВЕРСИЕЙ ALPHA 2.12 -->
     <header>
         <div class="nav-container">
             <a href="#" class="brand">
                 <img src="MERobux-icon.jpeg" alt="MERobux Icon" onerror="this.src='https://via.placeholder.com/100/00e676/000000?text=R$'">
                 <span class="brand-title">MERobux</span>
+                <span class="version-pill">alpha 2.12</span>
             </a>
             <div class="nav-buttons">
-                <!-- Сюда можно вставить ссылку на твой репозиторий GitHub -->
-                <a href="https://github.com/artemsemenow310-cloud/MERobux-sourcecode" target="_blank" class="btn-github-nav">
+                <a href="https://github.com/" target="_blank" class="btn-github-nav">
                     💻 Исходный код (GitHub)
                 </a>
                 <a href="MERobux.apk" download="MERobux.apk" class="btn-download-small">
@@ -418,28 +430,45 @@
 
     <!-- ГЛАВНЫЙ БЛОК -->
     <section class="hero">
-        <div class="hero-icon-wrapper">
-            <img src="MERobux-icon.jpeg" alt="MERobux" class="hero-icon" onerror="this.src='https://via.placeholder.com/150/00e676/000000?text=MERobux'">
-        </div>
+        <img src="MERobux-icon.jpeg" alt="MERobux" class="hero-icon" onerror="this.src='https://via.placeholder.com/150/00e676/000000?text=MERobux'">
 
         <div class="badges">
             <span class="badge android">🤖 Устанавливается только на Android</span>
-            <span class="badge">🔥 Версия 1.0 (Онлайн Сервер)</span>
+            <span class="badge update">🔥 Глобальное обновление: alpha 2.12</span>
             <span class="badge">🔓 Open Source (GitHub)</span>
         </div>
 
         <h1>Кликер Робуксов <span>MERobux</span></h1>
         <p>
-            Прокачивай свой клик, покупай 52 уникальных предмета, открывай неоновые темы, 
-            делай перерождения и соревнуйся с реальными игроками в глобальном Лидерборде!
+            Масштабное обновление <b>alpha 2.12</b>! Теперь в игре есть встроенный Онлайн-Чат, 
+            поиск друзей по нику, голосовые звонки, создание групп, смена фото профиля, 
+            52 улучшения в магазине и глобальный Лидерборд!
         </p>
 
         <!-- КНОПКА СКАЧИВАНИЯ ЧЕРЕЗ HREF="MERobux.apk" -->
         <div class="download-box">
             <a href="MERobux.apk" download="MERobux.apk" class="btn-download-main">
-                <span>📲 Скачать MERobux.apk</span>
+                <span>📲 Скачать MERobux.apk (alpha 2.12)</span>
             </a>
             <span class="os-note">⚠️ Приложение поддерживается и устанавливается только на ОС Android (.apk)</span>
+        </div>
+    </section>
+
+    <!-- ОФИЦИАЛЬНЫЙ БАННЕР РАЗРАБОТЧИКА MEROBUX С ГАЛОЧКОЙ -->
+    <section class="dev-banner">
+        <div class="dev-box">
+            <div>
+                <h3 style="font-size: 19px; font-weight: 800; display: flex; align-items: center;">
+                    📌 Связь с разработчиком: 
+                    <span style="color: #00e5ff; margin-left: 8px;">MERobux</span>
+                    <span class="verified-check">✓</span>
+                    <span class="dev-tag">РАЗРАБОТЧИК</span>
+                </h3>
+                <p style="color: #cbd5e1; font-size: 14px; margin-top: 6px;">
+                    Если у вас есть вопросы, вы нашли баги или возникли проблемы в игре — напишите напрямую 
+                    официальному аккаунту разработчика <b>MERobux ✓</b> прямо во встроенном чате приложения!
+                </p>
+            </div>
         </div>
     </section>
 
@@ -447,34 +476,30 @@
     <section class="warnings-section">
         <div class="warnings-grid">
             
-            <!-- Предупреждение 1: Про Робуксы -->
             <div class="warning-card gold">
                 <h3 style="color: #ffd700;">⚠️ Важное предупреждение!</h3>
                 <p>
-                    Данное приложение (<b>MERobux</b>) является развлекательной фанатской игрой-симулятором (кликером). 
+                    Приложение <b>MERobux</b> является развлекательной фанатской игрой-симулятором (кликером). 
                     Все заработанные внутри игры Робуксы (R$) являются виртуальными и 
                     <b>НЕ начисляются на ваш настоящий аккаунт в Roblox!</b>
                 </p>
             </div>
 
-            <!-- Предупреждение 2: Про безопасность данных -->
             <div class="warning-card privacy">
                 <h3 style="color: #00e676;">🔒 Безопасность ваших данных</h3>
                 <p>
-                    Мы уважаем вашу приватность! При регистрации или входе в аккаунт приложение 
+                    При регистрации или входе в аккаунт приложение 
                     <b>НЕ передаёт ваши личные данные или пароли незнакомцам</b> и третьим лицам. 
-                    Сервер используется исключительно для отображения вашего игрового никнейма и рекорда в таблице лидеров.
+                    Вы также можете в любой момент полностью удалить свой аккаунт в настройках профиля.
                 </p>
             </div>
 
-            <!-- Предупреждение 3: Про открытый код в GitHub -->
             <div class="warning-card github">
                 <h3 style="color: #00b0ff;">💻 Исходный код на GitHub</h3>
                 <p>
-                    Проект полностью прозрачен и не содержит скрытых функций или вирусов. 
-                    Весь исходный код приложения <b>MERobux</b> открыт и опубликован на платформе <b>GitHub</b> — любой желающий может проверить его лично!
+                    Проект полностью прозрачен и безопасен. Весь исходный код приложения <b>MERobux (alpha 2.12)</b> 
+                    опубликован в открытом доступе на платформе <b>GitHub</b>.
                 </p>
-                <!-- Замени ссылку ниже на свой GitHub -->
                 <a href="https://github.com/" target="_blank" class="github-link-inline">
                     Перейти к исходному коду на GitHub →
                 </a>
@@ -483,66 +508,49 @@
         </div>
     </section>
 
-    <!-- ЧТО ВНУТРИ ИГРЫ -->
+    <!-- НОВЫЕ ФУНКЦИИ В ALPHA 2.12 -->
     <section class="features-section">
-        <h2 class="section-title">Что ждёт тебя в MERobux?</h2>
+        <h2 class="section-title">Что нового в версии alpha 2.12?</h2>
+        <p class="section-subtitle">Полный список возможностей MERobux</p>
+
         <div class="features-grid">
             <div class="feature-card">
-                <div class="feature-icon">🛒</div>
-                <h4>Магазин на 52 предмета</h4>
-                <p>26 прокачек силы клика и 26 авто-ферм: от Курсора Нуба и Pls Donate до Доминуса и Чёрной Дыры!</p>
+                <div class="feature-icon">💬</div>
+                <h4>Чат, Эмодзи и Реакции</h4>
+                <p>Общайтесь в общем чате или в личных сообщениях, отправляйте эмодзи и ставьте реакции (❤️, 🔥, 👍, 😂, 💎) на сообщения игроков!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h4>Друзья и Поиск по нику</h4>
+                <p>Находите игроков по никнейму, отправляйте запросы дружбы, добавляйте в друзья или блокируйте нежелательных собеседников.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h4>Группы по разрешению</h4>
+                <p>Создавайте собственные группы и приглашайте друзей! Игрок добавляется в группу только после того, как сам даст разрешение.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📞</div>
+                <h4>Голосовые звонки</h4>
+                <p>Звоните друзьям и другим игрокам прямо внутри приложения MERobux с удобным экраном вызова!</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📸</div>
+                <h4>Фотография профиля</h4>
+                <p>Ставьте любую фотографию из галереи своего телефона или выбирайте из 16 крутых игровых аватаров.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">🏆</div>
-                <h4>Онлайн Лидерборд</h4>
-                <p>Регистрируйся на сервере, копи Робуксы, делай Ребитхи и займи 1-е место среди всех игроков.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🎨</div>
-                <h4>8 Эксклюзивных Тем</h4>
-                <p>Меняй дизайн игры за заработанные Робуксы: Светлая, Темная, Красный Рубин, Киберпанк, Матрица и Золотой VIP.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🎁</div>
-                <h4>Промокоды и Рулетка</h4>
-                <p>Вводи секретные промокоды в профиле, испытывай удачу в мини-игре и умножай свой баланс в разы!</p>
+                <h4>Магазин (52) и Лидерборд</h4>
+                <p>Покупайте 52 предмета прокачки, открывайте 8 тем оформления, делайте Ребитхи и станьте Топ-1 на сервере!</p>
             </div>
         </div>
     </section>
 
-    <!-- ИНСТРУКЦИЯ ПО УСТАНОВКЕ НА ANDROID -->
-    <section class="install-section">
-        <div class="steps-box">
-            <h2 class="section-title" style="margin-bottom: 24px;">📲 Как установить на Android?</h2>
-            <div class="step">
-                <div class="step-num">1</div>
-                <div>
-                    <h4>Скачай файл MERobux.apk</h4>
-                    <p style="color: var(--text-muted);">Нажми на большую зелёную кнопку «Скачать MERobux.apk» выше на этой странице со своего Android-смартфона.</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">2</div>
-                <div>
-                    <h4>Разреши установку</h4>
-                    <p style="color: var(--text-muted);">Открой скачанный файл. Если телефон спросит разрешение на установку из браузера — нажми «Разрешить».</p>
-                </div>
-            </div>
-            <div class="step">
-                <div class="step-num">3</div>
-                <div>
-                    <h4>Запускай и играй!</h4>
-                    <p style="color: var(--text-muted);">Создай свой игровой никнейм, получи стартовый бонус +50 R$ и начни путь к вершине Лидерборда!</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ПОДВАЛ САЙТА -->
     <footer>
-        <p><b>MERobux</b> © 2026 — Фанатский кликер для Android. Исходный код открыт на GitHub.</p>
+        <p><b>MERobux (alpha 2.12)</b> © 2026 — Фанатский кликер и мессенджер для Android. Исходный код открыт на GitHub.</p>
         <p style="margin-top: 6px; font-size: 12px;">
-            Отказ от ответственности: MERobux не связан с Roblox Corporation. Все внутриигровые Робуксы являются вымышленными и не выводятся в Roblox.
+            Отказ от ответственности: MERobux не связан с Roblox Corporation. Все внутриигровые Робуксы являются вымышленными и не начисляются в Roblox.
         </p>
     </footer>
 
