@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MERobux — Скачать кликер робуксов на Android (alpha 2.22)</title>
+    <title>MERobux — Скачать кликер робуксов на Android (alpha 2.32)</title>
     <style>
         :root {
             --bg: #08120e;
@@ -16,27 +16,23 @@
             --muted: #98bfb0;
             --warning: #ffb74d;
         }
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
             font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
         }
-
         body {
             background: radial-gradient(circle at top, #133326 0%, var(--bg) 70%);
             color: var(--text);
             line-height: 1.6;
             min-height: 100vh;
         }
-
         .container {
             max-width: 1000px;
             margin: 0 auto;
             padding: 24px 20px 60px;
         }
-
         header {
             display: flex;
             align-items: center;
@@ -50,13 +46,11 @@
             flex-wrap: wrap;
             gap: 12px;
         }
-
         .brand {
             display: flex;
             align-items: center;
             gap: 14px;
         }
-
         .brand img {
             width: 54px;
             height: 54px;
@@ -65,19 +59,16 @@
             border: 2px solid var(--accent);
             box-shadow: 0 0 16px rgba(0, 230, 118, 0.35);
         }
-
         .brand-title h1 {
             font-size: 1.5rem;
             font-weight: 800;
             letter-spacing: 0.5px;
         }
-
         .badges {
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
         }
-
         .badge {
             display: inline-block;
             background: rgba(0, 230, 118, 0.16);
@@ -88,13 +79,11 @@
             padding: 3px 10px;
             border-radius: 999px;
         }
-
         .badge-dev {
             background: rgba(29, 161, 242, 0.18);
             color: var(--blue);
             border: 1px solid var(--blue);
         }
-
         .hero {
             display: grid;
             grid-template-columns: 1.2fr 0.8fr;
@@ -107,31 +96,26 @@
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
             margin-bottom: 32px;
         }
-
         .hero h2 {
             font-size: 2.3rem;
             line-height: 1.2;
             margin-bottom: 14px;
             font-weight: 800;
         }
-
         .hero h2 span {
             color: var(--accent);
         }
-
         .hero p {
             color: var(--muted);
             font-size: 1.05rem;
             margin-bottom: 24px;
         }
-
         .download-box {
             display: flex;
             flex-direction: column;
             gap: 12px;
             align-items: flex-start;
         }
-
         .btn-download {
             display: inline-flex;
             align-items: center;
@@ -146,17 +130,14 @@
             box-shadow: 0 10px 28px rgba(0, 230, 118, 0.35);
             transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
-
         .btn-download:hover {
             transform: translateY(-2px);
             box-shadow: 0 14px 34px rgba(0, 230, 118, 0.5);
         }
-
         .platform-note {
             font-size: 0.9rem;
             color: var(--muted);
         }
-
         .hero-preview {
             display: flex;
             flex-direction: column;
@@ -167,7 +148,6 @@
             border-radius: 24px;
             text-align: center;
         }
-
         .hero-preview img {
             width: 170px;
             height: 170px;
@@ -177,7 +157,6 @@
             box-shadow: 0 12px 35px rgba(0, 230, 118, 0.35);
             margin-bottom: 14px;
         }
-
         .changelog-box {
             background: rgba(0, 230, 118, 0.08);
             border: 1px solid var(--card-border);
@@ -185,55 +164,46 @@
             padding: 24px 28px;
             margin-bottom: 32px;
         }
-
         .changelog-box h3 {
             color: var(--accent);
             font-size: 1.35rem;
             margin-bottom: 12px;
         }
-
         .changelog-box ul {
             list-style: none;
             display: grid;
             gap: 10px;
         }
-
         .changelog-box li {
             color: var(--text);
             font-size: 0.96rem;
         }
-
         .section-title {
             font-size: 1.5rem;
             font-weight: 800;
             margin-bottom: 16px;
         }
-
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
             gap: 18px;
             margin-bottom: 32px;
         }
-
         .feature-card {
             background: var(--card);
             border: 1px solid var(--card-border);
             border-radius: 20px;
             padding: 22px;
         }
-
         .feature-card h3 {
             font-size: 1.15rem;
             margin-bottom: 8px;
             color: var(--accent);
         }
-
         .feature-card p {
             color: var(--muted);
             font-size: 0.94rem;
         }
-
         .info-panel {
             background: rgba(255, 183, 77, 0.08);
             border: 1px solid rgba(255, 183, 77, 0.4);
@@ -241,24 +211,20 @@
             padding: 26px;
             margin-bottom: 28px;
         }
-
         .info-panel h3 {
             color: var(--warning);
             font-size: 1.25rem;
             margin-bottom: 12px;
         }
-
         .info-panel ul {
             list-style: none;
             display: grid;
             gap: 10px;
         }
-
         .info-panel li {
             color: var(--text);
             font-size: 0.96rem;
         }
-
         .opensource-card {
             background: var(--card);
             border: 1px solid var(--card-border);
@@ -270,24 +236,20 @@
             gap: 20px;
             flex-wrap: wrap;
         }
-
         .opensource-card h3 {
             color: var(--accent);
             margin-bottom: 6px;
         }
-
         .opensource-card p {
             color: var(--muted);
             font-size: 0.95rem;
         }
-
         footer {
             text-align: center;
             color: var(--muted);
             font-size: 0.88rem;
             margin-top: 42px;
         }
-
         @media (max-width: 768px) {
             .hero {
                 grid-template-columns: 1fr;
@@ -308,7 +270,7 @@
             <div class="brand-title">
                 <h1>MERobux</h1>
                 <div class="badges">
-                    <span class="badge">Версия: alpha 2.22</span>
+                    <span class="badge">Версия: alpha 2.32</span>
                     <span class="badge badge-dev">Разработчик: MERobux ✓</span>
                 </div>
             </div>
@@ -320,13 +282,13 @@
         <div>
             <h2>Кликай, общайся в чате и звони друзьям в <span>MERobux</span>!</h2>
             <p>
-                Большое обновление <strong>alpha 2.22</strong>: удобный мессенджер в стиле Telegram и WhatsApp,
-                настоящая передача голоса в звонках (VoIP), сохранение всей истории сообщений,
-                индикатор подключения к интернету и расширенный магазин на <strong>60 предметов</strong>!
+                Вышло обновление <strong>alpha 2.32</strong>: реальный статус «В сети / Не в сети»,
+                звук рингтона и системные уведомления при входящих звонках, очистка чатов и удаление
+                своих сообщений (у себя или у всех), просмотр профилей игроков и сохранение аватарки при входе!
             </p>
             <div class="download-box">
                 <a href="MERobux.apk" download="MERobux.apk" class="btn-download">
-                    📥 Скачать MERobux.apk (alpha 2.22)
+                    📥 Скачать MERobux.apk (alpha 2.32)
                 </a>
                 <span class="platform-note">
                     📱 Поддерживается: Android 7.0 и выше • Бесплатно • Открытый исходный код
@@ -337,30 +299,31 @@
         <div class="hero-preview">
             <img src="MERobux-icon.jpeg" alt="Логотип MERobux">
             <strong>MERobux Clicker</strong>
-            <span style="color: var(--muted); font-size: 0.9rem;">Релиз: alpha 2.22</span>
+            <span style="color: var(--muted); font-size: 0.9rem;">Релиз: alpha 2.32</span>
         </div>
     </section>
 
     <section class="changelog-box">
-        <h3>🚀 Что нового и исправлено в обновлении alpha 2.22:</h3>
+        <h3>🚀 Что нового и исправлено в обновлении alpha 2.32:</h3>
         <ul>
-            <li>✅ <strong>Чат как в Telegram и WhatsApp:</strong> удобный список всех диалогов с превью последнего сообщения и отдельное окно переписки с пузырями сообщений, временем отправки и автопрокруткой.</li>
-            <li>✅ <strong>Реальная голосовая связь (VoIP):</strong> исправлена передача звука во время звонков! Теперь голос передается через микрофон в реальном времени с поддержкой громкой связи («🔊 Динамик»), отключения микрофона и живым индикатором звука.</li>
-            <li>✅ <strong>Сообщения больше не пропадают:</strong> добавлено надежное локальное кэширование истории чатов и контактов с автоматической синхронизацией. Все переписки сохраняются даже после полного перезапуска игры.</li>
-            <li>✅ <strong>Уведомление об отсутствии интернета:</strong> если интернет отключен, Лидерборд и Чат сразу предупреждают об этом и позволяют продолжить просмотр сохраненных сообщений.</li>
-            <li>✅ <strong>Магазин расширен до 60 товаров:</strong> добавлены новые уровни прокачки (ровно 30 улучшений клика и 30 авто-ферм).</li>
+            <li>✅ <strong>Реальный статус «В сети» / «Не в сети»:</strong> исправлено отображение онлайн-статуса игроков в чате, контактах и лидерборде в реальном времени.</li>
+            <li>✅ <strong>Звук звонка и уведомления:</strong> при входящем звонке теперь играет мелодия вызова и появляется системное уведомление на телефоне, даже если вы свернули игру.</li>
+            <li>✅ <strong>Очистка истории чата:</strong> добавлена кнопка «🗑️» в шапке диалога с выбором — очистить чат только у себя или сразу у всех участников.</li>
+            <li>✅ <strong>Удаление своих сообщений:</strong> при нажатии на своё сообщение его можно удалить только у себя или удалить у всех собеседников.</li>
+            <li>✅ <strong>Просмотр профиля любого игрока:</strong> нажимайте на игрока в лидерборде, чате или поиске, чтобы увидеть его аватарку, онлайн-статус, баланс R$, перерождения и кнопки быстрого звонка/сообщения.</li>
+            <li>✅ <strong>Сохранение аватарки при входе:</strong> исправлена ошибка, из-за которой установленная аватарка сбрасывалась после повторного входа в аккаунт.</li>
         </ul>
     </section>
 
     <h2 class="section-title">🔥 Главные возможности MERobux</h2>
     <section class="features-grid">
         <div class="feature-card">
-            <h3>💬 Мессенджер и Группы</h3>
-            <p>Общий чат, личные диалоги, поиск игроков по нику, заявки в друзья, реакции на сообщения и группы (вступление только с вашего разрешения).</p>
+            <h3>💬 Мессенджер и Профили</h3>
+            <p>Общий чат, личные диалоги, просмотр профилей игроков, удаление сообщений, очистка чата и создание групп.</p>
         </div>
         <div class="feature-card">
             <h3>📞 Голосовые звонки (VoIP)</h3>
-            <p>Звоните друзьям прямо внутри игры! Реальная передача голоса через микрофон, индикатор речи собеседника и переключение динамика.</p>
+            <p>Звоните друзьям прямо внутри игры с реальной передачей голоса, рингтоном вызова и системными уведомлениями.</p>
         </div>
         <div class="feature-card">
             <h3>🛒 60 Улучшений в Магазине</h3>
@@ -392,7 +355,7 @@
     </section>
 
     <footer>
-        © 2026 MERobux Clicker • Версия alpha 2.22 • Официальный разработчик: MERobux ✓
+        © 2025 MERobux Clicker • Версия alpha 2.32 • Официальный разработчик: MERobux ✓
     </footer>
 </div>
 
